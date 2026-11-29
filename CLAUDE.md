@@ -15,6 +15,11 @@ Chaque maquette doit être aussi forte qu'un site sur mesure : une idée unique 
 4. Contrôle : `npm run build && npm run verify` (tout doit passer), relire chaque capture, puis `npm run record`.
 5. Livraison : déploiement Vercel (`SITE_URL` renseignée, `noindex` conservé), ajout d'une ligne dans `docs/signatures-utilisees.md`, mise à jour du statut dans la base de prospects.
 
+## Outils
+- `outils/collecte/telecharger-images.js` : à injecter dans Chrome, télécharge une liste d'images en une archive ZIP (avec l'index des URL d'origine).
+- `outils/collecte/preparer-photos.py` : ré-encode les archives en photos ≤ 2560 px sans EXIF, avec `photos.json` et `palette.json`.
+- `outils/agents/` : prompts versionnés de l'agent collecteur (1) et du directeur artistique (2).
+
 ## Kit
 - Ne rien ajouter de visuel à `kit/` (ni couleur, ni police, ni mise en page, ni animation).
 - Corriger un bug du kit dans `kit/` puis le reporter, si besoin, dans les maquettes concernées.
