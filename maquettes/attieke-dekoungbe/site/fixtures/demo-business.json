@@ -1,0 +1,42 @@
+{
+  "name": "Maison Démo",
+  "slug": "maison-demo",
+  "category": "Restaurant (données fictives de test du kit)",
+  "tagline": "Établissement fictif",
+  "description": "Données fictives servant uniquement à tester le kit. À remplacer par le dossier du prospect.",
+  "lang": "fr",
+  "contact": {
+    "phones": ["01 00 00 00 01", "00 00 00 02"],
+    "email": "contact@example.com"
+  },
+  "locations": [
+    {
+      "label": "Adresse de test",
+      "address": "Rue fictive, Cotonou",
+      "landmark": "Repère fictif",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Cotonou",
+      "hours": "Tous les jours, 12h–23h"
+    }
+  ],
+  "socials": [
+    { "platform": "instagram", "handle": "@exemple", "url": "https://www.instagram.com/" }
+  ],
+  "menu": [
+    {
+      "id": "plats",
+      "title": "Plats",
+      "items": [
+        { "id": "plat-a", "name": "Plat A", "description": "Description de test", "price": 2500 },
+        { "id": "plat-b", "name": "Plat B", "priceFrom": 3000, "priceTo": 4500, "orderable": false }
+      ]
+    }
+  ],
+  "events": [{ "title": "Soirée de test", "when": "Samedi 21h" }],
+  "reviews": [{ "author": "A.", "rating": 5, "text": "Avis de test reformulé.", "source": "Google" }],
+  "order": { "enabled": true, "note": "Livraison à préciser." },
+  "sources": [{ "label": "Données fictives", "url": "https://example.com/", "consultedAt": "2026-11-29" }],
+  "demo": {
+    "credit": "Maquette de démonstration réalisée par Alex Alavo — www.alexalavo.com.",
+    "noindex": true
+  }
+}
