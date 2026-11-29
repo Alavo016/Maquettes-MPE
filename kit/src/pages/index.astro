@@ -1,0 +1,80 @@
+---
+/**
+ * Page de test du kit : HTML sémantique, sans style, branché sur les données et les modules.
+ * Pour une maquette, cette page est entièrement réécrite selon le concept choisi.
+ */
+import Base from '../layouts/Base.astro';
+import { business } from '../lib/business';
+import { formatFcfa, telLink, waLink } from '../lib/whatsapp';
+
+const wa = business.whatsapp;
+---
+<Base>
+  <header>
+    <h1 data-enter>{business.name}</h1>
+    {business.tagline && <p>{business.tagline}</p>}
+    <p>{business.description}</p>
+    <a href={waLink(wa.e164, `Bonjour ${business.name}, `)}>WhatsApp</a>
+    <a href={telLink(business.phones[0]!.e164)}>Appeler le {business.phones[0]!.display}</a>
+  </header>
+
+  <main>
+    {business.menu.length > 0 && (
+      <section aria-labelledby="menu-t">
+        <h2 id="menu-t">Menu</h2>
+        {business.menu.map((section) => (
+          <section aria-labelledby={`${section.id}-t`}>
+            <h3 id={`${section.id}-t`}>{section.title}</h3>
+            <ul>
+              {section.items.map((item) => (
+                <li>
+                  <strong>{item.name}</strong>
+                  {item.description && <span> — {item.description}</span>}
+                  <span>
+                    {' '}
+                    {item.price !== undefined
+                      ? formatFcfa(item.price)
+                      : `${formatFcfa(item.priceFrom!)}${item.priceTo ? ` – ${formatFcfa(item.priceTo)}` : ''}`}
+                  </span>
+                  {business.order.enabled && item.orderable && item.price !== undefined && (
+                    <>
+                      <button type="button" data-order-add data-id={item.id} data-name={item.name} data-price={item.price}>Ajouter</button>
+                      <button type="button" data-order-remove data-id={item.id}>Retirer</button>
+                      <span data-order-qty={item.id}>0</span>
+                    </>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </section>
+    )}
+
+    <section aria-labelledby="infos-t">
+      <h2 id="infos-t">Nous trouver</h2>
+      {business.locations.map((l) => (
+        <p>{l.label} : {l.address}{l.landmark && ` (${l.landmark})`} — {l.hours} — <a href={l.mapsUrl}>Itinéraire</a></p>
+      ))}
+    </section>
+  </main>
+
+  <footer>
+    <p>{business.demo.credit}</p>
+  </footer>
+
+  {business.order.enabled && (
+    <div data-order data-wa={wa.e164} data-business={business.name} data-note={business.order.note}>
+      <span data-order-count></span> · <span data-order-total></span>
+      <button type="button" data-order-clear>Vider</button>
+      <a data-order-send href={waLink(wa.e164)} target="_blank" rel="noopener">Envoyer la commande</a>
+    </div>
+  )}
+
+  <script>
+    import { initOrder } from '../scripts/order';
+    import { startMotion } from '../scripts/motion/boot';
+    initOrder();
+    startMotion([]);
+  </script>
+</Base>
