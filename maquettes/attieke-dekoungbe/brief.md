@@ -13,15 +13,18 @@ La page est un plateau vu du dessus : chaque zone (attiéké, braisé, alloco, c
 - Mouvement réduit : photo entière, 7 libellés posés, immobile.
 - Autres moments (2 au plus) : fondu enchaîné de 300 ms entre les plateaux poisson / poulet / lapin dans le composeur ; press `scale: 0.97` (120 ms) sur le bouton d'ajout.
 
-## Palette
+## Palette « Macaron » (révisée par Alex le 2026-11-29)
+La première palette (fond attiéké, rouge piment, bambou) a été jugée trop générique. Nouvelle palette tirée du logo et du plateau :
+
 | Rôle | Nom | Hex | Contraste |
 |---|---|---|---|
-| Fond | Attiéké | `#EFDAAF` | — |
-| Texte | Braise éteinte | `#1B0A0A` | 14,0:1 |
-| Accent, boutons | Piment rouge | `#A53214` | 5,0:1 ; blanc dessus 6,85:1 |
-| Liens, états | Sauce verte | `#3E5328` | 6,19:1 |
-| Surfaces | Bambou | `#D4A664` | texte 8,62:1 |
-| Grands titres seulement | Laque du poulet | `#C25E24` | 3,11:1 (≥ 24 px) |
+| Fond dominant (hero, plateau, barre de navigation) | Orange macaron | `#E25B03` | encre dessus 5,37:1 |
+| Texte, boutons, sections sombres | Encre du logo | `#0B0B0B` | — |
+| Fond calme (composeur, venir), texte sur encre | Attiéké | `#F2DFB4` | sur encre 15:1 |
+| Section avis, cases cochées | Sauce verte | `#2F5A17` | attiéké dessus 6,16:1 |
+| Petites touches sur attiéké | Piment | `#B3260B` | 5:1 |
+
+Le plateau est détouré et flotte sur l'orange ; le voile du moment signature ne couvre que le plateau. Le macaron (vectorisé, `dossier/logo/`) est posé comme un autocollant sur le plateau du hero, dans la barre de navigation et le pied de page. Le titre du hero reprend la devise « 100 % chaud-chaud », inclinée comme le lettrage du macaron.
 
 ## Typographies (Fontsource)
 - **Bowlby One** : titres.
@@ -49,7 +52,7 @@ Registre `docs/signatures-utilisees.md` (éléments qui tombent ou coulent, Bage
 - Prix des ailerons, brochettes seules, tilapia, alloco, boissons.
 - Horaires (Google 24h/24 contre Instagram 12h–2h sauf mardi : la maquette affiche 12h–2h sauf mardi).
 - Zone et délai de livraison.
-- Logo vectoriel (à défaut, détourer l'avatar Instagram ou l'enseigne 3D).
+- Logo : vectorisé depuis l'affiche Instagram « Cotonou Barbecue » (`dossier/logo/logo-macaron-vectorise.svg`) ; à remplacer par le fichier officiel s'il existe.
 
 ## Contraintes techniques
 Mobile d'abord, < 1,2 Mo au premier chargement (3 photos de plateau en AVIF ≈ 200 Ko chacune, masques en SVG, pas de WebGL). `noindex` conservé.

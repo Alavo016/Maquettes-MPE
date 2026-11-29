@@ -1,0 +1,438 @@
+---
+/**
+ * Attièkè Dèkoungbé — concept A « Le plateau » (brief.md).
+ * La page est un plateau vu du dessus : chaque zone s'éclaire à son tour, puis on compose le sien.
+ */
+import '@fontsource/bowlby-one/latin-400.css';
+import '@fontsource-variable/instrument-sans/wght.css';
+import '../styles/global.css';
+
+import { Picture } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import { business } from '../lib/business';
+import { formatFcfa, telLink, waLink } from '../lib/whatsapp';
+import { ZONES, TRAY_VIEW, PLATE_OUTLINE, smoothPath, deskLeader, chipLeader, pctX, pctY, roundedPolygon, viewBox } from '../lib/plateau';
+import { MAX_TRAYS, MODES, PROTEINS, SAUCES, SIDES } from '../lib/composer';
+
+import plateauDetoure from '../assets/photos/plateau-detoure.png';
+import compoPoisson from '../assets/photos/compo-poisson.jpg';
+import compoPoissonBrochette from '../assets/photos/compo-poisson-brochette.jpg';
+import compoPoulet from '../assets/photos/compo-poulet.jpg';
+import compoLapin from '../assets/photos/compo-lapin.jpg';
+import compoAilerons from '../assets/photos/compo-ailerons.jpg';
+import compoBrochette from '../assets/photos/compo-brochette.jpg';
+import duoPlateaux from '../assets/photos/duo-plateaux.jpg';
+import lieuNuit from '../assets/photos/lieu-nuit-fourneaux.jpg';
+
+const wa = business.whatsapp;
+const phone = business.phones[0]!;
+const place = business.locations[0]!;
+const menu = business.menu.flatMap((s) => s.items);
+const menuNote = business.menu[0]?.note;
+const flash = business.events[0];
+const priceOf = (id?: string) => menu.find((i) => i.id === id)?.price;
+
+const trayAlt =
+  'Plateau d’Attièkè Dèkoungbé vu du dessus : attiéké, tilapia braisé, alloco, chou-oignons, piment rouge, sauce verte et mayonnaise sur un plateau en bambou.';
+
+// Même rendu pour le hero et la section signature : une seule image téléchargée.
+const trayPicture = {
+  src: plateauDetoure,
+  formats: ['avif', 'webp'] as ('avif' | 'webp')[],
+  fallbackFormat: 'webp' as const,
+  widths: [480, 720, 1080, 1286],
+  sizes: '(min-width: 1024px) 44vw, 100vw',
+  quality: 60,
+};
+const plateClip = roundedPolygon(PLATE_OUTLINE, 22);
+
+const plates = [
+  { id: 'poisson', img: compoPoisson, alt: 'Plateau d’attiéké avec un poisson braisé entier, alloco, chou-oignons et piments, sur bambou.' },
+  { id: 'poisson-brochette', img: compoPoissonBrochette, alt: 'Plateau rouge : attiéké, poisson braisé, brochette, alloco, chou-oignons, piment rouge, sauce verte et mayonnaise.' },
+  { id: 'poulet', img: compoPoulet, alt: 'Poulet braisé entier aplati sur un plateau d’attiéké avec alloco, chou-oignons et piments.' },
+  { id: 'lapin', img: compoLapin, alt: 'Lapin braisé sur un plateau en bois avec chou-oignons, sauce verte, piment et mayonnaise.' },
+  { id: 'ailerons', img: compoAilerons, alt: 'Attiéké et ailerons braisés avec alloco, chou-oignons, sauce verte et mayonnaise.' },
+  { id: 'brochette', img: compoBrochette, alt: 'Brochettes de viande et poivron qui grillent sur la braise.' },
+];
+
+const proteinPrice = (menuId?: string) => {
+  const p = priceOf(menuId);
+  return p === undefined ? undefined : p;
+};
+
+/** Garde « 2 000 F » sur une ligne. */
+const keepPrices = (t: string) => t.replace(/(\d) (\d{3})/g, '$1\u202f$2').replace(/ F\b/g, '\u00a0F');
+
+const stars = (n: number) => Array.from({ length: 5 }, (_, i) => i < Math.round(n));
+
+const platformName: Record<string, string> = {
+  tiktok: 'TikTok', instagram: 'Instagram', facebook: 'Facebook', youtube: 'YouTube', snapchat: 'Snapchat', x: 'X', autre: 'Lien',
+};
+---
+<Base ogImage="/og.jpg" themeColor="#e25b03">
+  <a class="skip" href="#contenu">Aller au contenu</a>
+
+  <nav class="nav" aria-label="Navigation principale">
+    <a class="nav__brand" href="#top">
+      <img src="/logo-macaron.svg" width="36" height="36" alt="" />
+      <span>{business.name}</span>
+    </a>
+    <div class="nav__links">
+      <a class="nav__more" href="#plateaux">Les prix</a>
+      <a class="nav__more" href="#venir">Venir</a>
+      <a class="btn" href="#composer">Composer</a>
+    </div>
+  </nav>
+
+  <header class="hero" id="top">
+    <div class="hero__copy">
+      <h1>
+        <span class="sr-only">{business.name} : </span>
+        <span class="stamp" aria-hidden="true"><span>100&nbsp;%</span><span>chaud-</span><span>chaud</span></span>
+        <span class="sr-only">100 % chaud-chaud</span>
+      </h1>
+      <p class="hero__lead">L’attiéké en plateau, braisé au charbon, à Dèkoungbé.</p>
+      <p class="hero__where">Godomey. De 12h à 2h, fermé le mardi.</p>
+      <div class="hero__actions">
+        <a class="btn" href="#composer">Composer mon plateau</a>
+        <a class="btn btn--line" href={telLink(phone.e164)}>Appeler</a>
+      </div>
+    </div>
+    <div class="hero__media">
+      <div class="hero__plate">
+        <Picture {...trayPicture} alt={trayAlt} loading="eager" fetchpriority="high" />
+      </div>
+      <img class="hero__badge" src="/logo-macaron.svg" width="386" height="386" alt="Logo Attièkè Dèkoungbé, 100 % chaud-chaud" />
+    </div>
+  </header>
+
+  <main id="contenu">
+    <section class="plateau" id="plateau" aria-labelledby="plateau-t" data-plateau>
+      <div class="plateau__head">
+        <h2 id="plateau-t">Ton plateau, zone par zone</h2>
+        <p>L’attiéké d’abord, le reste se pose autour.</p>
+      </div>
+
+      <div class="plateau__stage" data-plateau-stage>
+        <div class="tray" data-tray>
+          <div class="tray__media">
+            <Picture {...trayPicture} alt="" loading="lazy" />
+            <svg class="tray__svg" viewBox={viewBox} aria-hidden="true" focusable="false">
+              <defs>
+                <filter id="tray-feather" x="-10%" y="-10%" width="120%" height="120%">
+                  <feGaussianBlur stdDeviation="14" />
+                </filter>
+                <clipPath id="tray-plate"><path d={plateClip} /></clipPath>
+                <mask id="tray-mask" maskUnits="userSpaceOnUse" x={TRAY_VIEW.x} y={TRAY_VIEW.y} width={TRAY_VIEW.width} height={TRAY_VIEW.height}>
+                  <rect x={TRAY_VIEW.x} y={TRAY_VIEW.y} width={TRAY_VIEW.width} height={TRAY_VIEW.height} fill="#fff" />
+                  <g filter="url(#tray-feather)">
+                    {ZONES.map((z) => <path class="tray__hole" data-zone={z.id} d={smoothPath(z.outline)} fill="#000" />)}
+                  </g>
+                </mask>
+              </defs>
+              <g clip-path="url(#tray-plate)">
+                <rect class="tray__dim" x={TRAY_VIEW.x} y={TRAY_VIEW.y} width={TRAY_VIEW.width} height={TRAY_VIEW.height} fill="#0b0b0b" mask="url(#tray-mask)" />
+              </g>
+              {ZONES.map((z) => (
+                <g class="leader leader--desk" data-zone={z.id}>
+                  <path class="leader__halo" d={deskLeader(z)} pathLength="1" />
+                  <path class="leader__line" d={deskLeader(z)} pathLength="1" />
+                  <circle cx={z.anchor[0]} cy={z.anchor[1]} r="15" />
+                </g>
+              ))}
+              {ZONES.map((z) => (
+                <g class="leader leader--mob" data-zone={z.id}>
+                  <path class="leader__halo" d={chipLeader(z)} pathLength="1" />
+                  <path class="leader__line" d={chipLeader(z)} pathLength="1" />
+                  <circle cx={z.anchor[0]} cy={z.anchor[1]} r="18" />
+                </g>
+              ))}
+            </svg>
+            {ZONES.map((z) => (
+              <span
+                class="chip"
+                data-zone={z.id}
+                aria-hidden="true"
+                style={`left:${pctX(z.chip[0])};top:${pctY(z.chip[1])}`}
+              >{z.name}</span>
+            ))}
+          </div>
+
+          <ol class="zones" aria-label="Les sept zones du plateau">
+            {ZONES.map((z) => (
+              <li class={`zone zone--${z.desk.side}`} data-zone={z.id} style={`--y:${pctY(z.desk.y)}`}>
+                <h3>{z.name}</h3>
+                <p>{z.line}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="composer" id="composer" aria-labelledby="composer-t">
+      <div class="composer__head">
+        <h2 id="composer-t">Compose ton plateau</h2>
+        <p>Tu choisis, on écrit le message WhatsApp pour toi. Le restaurant te confirme le total.</p>
+      </div>
+
+      <div class="composer__grid">
+        <div class="composer__visual">
+          <div class="plates" data-plates>
+            {plates.map((p, i) => (
+              <figure class:list={['plate', { 'is-current': i === 0, 'is-cold': i !== 0 }]} data-plate={p.id}>
+                <Picture
+                  src={p.img}
+                  formats={['avif', 'webp']}
+                  widths={[400, 640, 800].filter((w) => w <= p.img.width)}
+                  sizes="(min-width: 1024px) 42vw, 100vw"
+                  quality={58}
+                  alt={p.alt}
+                  loading="lazy"
+                />
+              </figure>
+            ))}
+          </div>
+          <p class="plates__caption"><span data-plate-caption>{PROTEINS[0]!.label}</span><span>Photo publiée par le restaurant</span></p>
+        </div>
+
+        <form
+          class="form"
+          data-composer
+          data-wa={wa.e164}
+          data-business={business.name}
+          data-note={business.order.note}
+          action={waLink(wa.e164)}
+          method="get"
+          novalidate
+        >
+          <fieldset data-protein-group>
+            <legend>Ta protéine</legend>
+            <div class="proteins">
+              {PROTEINS.map((p, i) => {
+                const price = proteinPrice(p.menuId);
+                return (
+                  <label class="option">
+                    <input type="radio" name="protein" value={p.id} checked={i === 0} data-price={price} />
+                    <span class="option__name">{p.label}</span>
+                    <span class="option__price num">{price !== undefined ? formatFcfa(price) : 'prix par WhatsApp'}</span>
+                  </label>
+                );
+              })}
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Autour de l’attiéké</legend>
+            <div class="toggles">
+              <span class="toggle toggle--fixed">
+                <span class="toggle__box"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+                Attiéké <small>toujours là</small>
+              </span>
+              {SIDES.map((s) => (
+                <label class="toggle">
+                  <input type="checkbox" name="side" value={s.id} data-label={s.label} checked />
+                  <span class="toggle__box"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+                  {s.label}
+                </label>
+              ))}
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Piment rouge, sauce verte ou les deux&nbsp;?</legend>
+            <div class="toggles">
+              {SAUCES.map((s) => (
+                <label class="toggle">
+                  <input type="checkbox" name="sauce" value={s.id} data-label={s.label} data-hot={s.hot ? '' : undefined} checked />
+                  <span class="toggle__box"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+                  {s.label}
+                </label>
+              ))}
+              <label class="toggle toggle--none">
+                <input type="checkbox" name="no-chili" value="1" />
+                <span class="toggle__box"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+                Sans piment
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend id="count-l">Combien de plateaux&nbsp;?</legend>
+            <div class="stepper">
+              <button type="button" data-step="-1" aria-label="Un plateau de moins">−</button>
+              <input type="number" name="count" value="1" min="1" max={MAX_TRAYS} inputmode="numeric" aria-labelledby="count-l" />
+              <button type="button" data-step="1" aria-label="Un plateau de plus">+</button>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Sur place, à emporter ou livré&nbsp;?</legend>
+            <div class="segmented">
+              {MODES.map((m, i) => (
+                <label><input type="radio" name="mode" value={m.id} checked={i === 0} />{m.label}</label>
+              ))}
+            </div>
+            <div class="delivery" data-delivery hidden>
+              <div class="field">
+                <label for="quartier">Quartier</label>
+                <input id="quartier" name="quartier" autocomplete="address-level3" maxlength="80" placeholder="Ex. Godomey, Calavi…" />
+              </div>
+              <div class="field">
+                <label for="repere">Repère</label>
+                <input id="repere" name="repere" maxlength="120" placeholder="Ex. en face de la pharmacie" />
+              </div>
+              <p class="note">Zone et délai de livraison à confirmer avec le restaurant.</p>
+            </div>
+          </fieldset>
+
+          <div class="summary on-dark">
+            <p class="summary__recap" data-compose-recap aria-live="polite">1 plateau poisson braisé</p>
+            <p class="summary__price" data-compose-price aria-live="polite">Prix confirmé par WhatsApp</p>
+            <a class="btn btn--orange" data-compose-send href={waLink(wa.e164, `Bonjour ${business.name}, je voudrais commander un plateau.`)} target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.8 2.7 4.3 3.8 1.6.7 2.2.8 3 .6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.2-.3-.2-.5-.3Z"/></svg>
+              Envoyer sur WhatsApp
+            </a>
+            <p class="error" data-compose-error hidden>Indique ton quartier pour la livraison.</p>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="moment on-dark" id="plateaux" aria-labelledby="moment-t">
+      <div class="moment__grid">
+        <div>
+          <div class="moment__head">
+            <h2 id="moment-t">Les plateaux du moment</h2>
+            <p>Les prix publiés par le restaurant sur Instagram et TikTok, avec la date de leur annonce.</p>
+          </div>
+          <ul class="prices">
+            {menu.map((item) => (
+              <li class="price">
+                <span class="price__amount num">{item.price !== undefined ? formatFcfa(item.price) : formatFcfa(item.priceFrom!)}</span>
+                <span class="price__name">{item.name}</span>
+                {item.description && <span class="price__desc">{keepPrices(item.description)}</span>}
+              </li>
+            ))}
+          </ul>
+          {flash && (
+            <div class="flash">
+              <h3>{keepPrices(flash.title)}</h3>
+              <p>{flash.when}.</p>
+              {flash.description && <p>{keepPrices(flash.description)}</p>}
+            </div>
+          )}
+          <p class="missing">{menuNote} Prix des ailerons, des brochettes seules, de l’alloco et des boissons : à compléter.</p>
+        </div>
+        <figure class="moment__media">
+          <Picture
+            src={duoPlateaux}
+            formats={['avif', 'webp']}
+            widths={[480, 800, 1200]}
+            sizes="(min-width: 1024px) 38vw, 100vw"
+            quality={56}
+            alt="Deux plateaux côte à côte sur fond noir : poulet braisé entier et poisson braisé, avec attiéké, alloco et piments."
+            loading="lazy"
+          />
+          <figcaption>Poulet entier ou poisson braisé : le même plateau, deux protéines.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="avis" aria-labelledby="avis-t">
+      <div class="avis__head">
+        <h2 id="avis-t">Ce qu’en disent les clients</h2>
+        <p>Avis Google reformulés, prénom réduit à l’initiale.</p>
+      </div>
+      <ul class="quotes">
+        {business.reviews.map((r) => (
+          <li class="quote">
+            <blockquote><p>{r.text}</p></blockquote>
+            <footer>
+              <span class="stars" role="img" aria-label={`${r.rating} sur 5`}>
+                {stars(r.rating).map((on) => (
+                  <svg viewBox="0 0 20 20" class={on ? '' : 'off'} aria-hidden="true"><path fill="currentColor" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.8z"/></svg>
+                ))}
+              </span>
+              <span>{r.author}, {r.source}</span>
+            </footer>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="venir" id="venir" aria-labelledby="venir-t">
+      <div class="venir__grid">
+        <div>
+          <div class="venir__head">
+            <h2 id="venir-t">Sur place, à emporter, en livraison</h2>
+          </div>
+          <dl class="modes">
+            <div>
+              <dt>Sur place</dt>
+              <dd>Au rez-de-chaussée près des fourneaux, ou à l’étage sous la terrasse couverte.</dd>
+            </div>
+            <div>
+              <dt>À emporter</dt>
+              <dd>Envoie ta commande écrite par WhatsApp, puis passe la récupérer.</dd>
+            </div>
+            <div>
+              <dt>En livraison</dt>
+              <dd>Donne ton quartier et un repère précis. Zone et délai à confirmer par téléphone.</dd>
+            </div>
+          </dl>
+          <dl class="facts">
+            <div><dt>Horaires</dt><dd>{place.hours}<small>Horaires annoncés sur Instagram, à confirmer.</small></dd></div>
+            <div><dt>Adresse</dt><dd>{place.address}{place.landmark && <small>{place.landmark}</small>}</dd></div>
+            <div><dt>Téléphone</dt><dd><a href={telLink(phone.e164)}>{phone.international}</a><small>Même numéro sur WhatsApp</small></dd></div>
+          </dl>
+          <div class="venir__actions">
+            <a class="btn" href={place.mapsUrl} target="_blank" rel="noopener">Itinéraire</a>
+            <a class="btn btn--line" href={telLink(phone.e164)}>Appeler</a>
+            <a class="btn btn--line" href={waLink(wa.e164, `Bonjour ${business.name}, `)} target="_blank" rel="noopener">WhatsApp</a>
+          </div>
+        </div>
+        <figure class="venir__media">
+          <Picture
+            src={lieuNuit}
+            formats={['avif', 'webp']}
+            widths={[480, 800, 1000]}
+            sizes="(min-width: 1024px) 40vw, 100vw"
+            quality={56}
+            alt="La façade de l’immeuble blanc la nuit, avec la rangée de fourneaux à charbon qui fument devant l’entrée."
+            loading="lazy"
+          />
+          <figcaption>Le repère : l’immeuble blanc et ses fourneaux devant l’entrée.</figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer on-dark">
+    <img class="footer__badge" src="/logo-macaron.svg" width="386" height="386" alt="Attièkè Dèkoungbé" loading="lazy" />
+    <ul class="socials">
+      {business.socials.map((s) => (
+        <li><a href={s.url} target="_blank" rel="noopener">{platformName[s.platform]} {s.handle}</a></li>
+      ))}
+    </ul>
+    <p class="credit">{business.demo.credit}</p>
+    <details class="sources">
+      <summary>Sources des informations</summary>
+      <ul>
+        {business.sources.map((s) => (
+          <li><a href={s.url} target="_blank" rel="noopener">{s.label}</a> (consulté le {s.consultedAt.split('-').reverse().join('/')})</li>
+        ))}
+      </ul>
+    </details>
+  </footer>
+
+  <script>
+    import { initComposer } from '../scripts/composer';
+    import { startMotion } from '../scripts/motion/boot';
+    import { plateau } from '../scripts/motion/plateau';
+
+    initComposer();
+    startMotion([plateau]);
+
+  </script>
+</Base>

@@ -44,7 +44,7 @@ Collecte du 2026-11-29 (Google Maps, Instagram, TikTok). Facebook non rechargé 
 - Accès au toit-terrasse / à l'étage, réservation (Google : « réservations acceptées », canal à confirmer).
 - Repère d'adresse précis (Plus Code 98HJ+P6W ; voisins sur la carte : Pharmacie Dèkoungbé, complexe sportif, Source au soleil Dèkoungbé — à faire valider).
 - Identité du personnage en blanc des vidéos TikTok et accord pour le montrer.
-- Logo vectoriel (seules des photos de l'enseigne et l'avatar Instagram existent).
+- Logo vectoriel officiel. En attendant : `logo/logo-macaron-vectorise.svg`, tracé depuis le macaron de l'affiche Instagram « Cotonou Barbecue » (instagram/affiche-cotonou-barbecue-23-juillet.jpg), orange `#E25B03` relevé sur l'affiche.
 - Facebook : nombre d'abonnés à jour, section À propos, photo de couverture.
 
 ## Photos retenues (30, `photos/`)

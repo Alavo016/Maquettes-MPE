@@ -1,0 +1,74 @@
+{
+  "name": "Attièkè Dèkoungbé",
+  "slug": "attieke-dekoungbe",
+  "category": "Bar-restaurant — attiéké et grillades",
+  "tagline": "Le spot Attièkè & Grillades à Dèkoungbé",
+  "description": "Bar-restaurant de Dèkoungbé (Godomey) spécialisé dans l'attiéké servi en plateau avec poisson, poulet ou lapin braisés, alloco et piments. Sur place, à emporter ou en livraison. Devise affichée sur l'enseigne : « 100 % chaud-chaud ».",
+  "lang": "fr",
+  "contact": {
+    "phones": ["01 46 46 46 90"],
+    "whatsapp": "01 46 46 46 90"
+  },
+  "locations": [
+    {
+      "label": "Dèkoungbé",
+      "address": "Dèkoungbé, Godomey (Plus Code 98HJ+P6W)",
+      "landmark": "Immeuble blanc à étage, fourneaux à charbon devant l'entrée",
+      "mapsUrl": "https://www.google.com/maps/place/Attieke+Dekoungbe/@6.379367,2.3305733,17z/data=!4m6!3m5!1s0x10235770c7f76a07:0x9a4a4e3e431fb92a!8m2!3d6.379367!4d2.3305733",
+      "hours": "Tous les jours de 12h à 2h, sauf le mardi"
+    }
+  ],
+  "socials": [
+    { "platform": "tiktok", "handle": "@attiekedekoungbe", "url": "https://www.tiktok.com/@attiekedekoungbe" },
+    { "platform": "instagram", "handle": "@attiekedekoungbe", "url": "https://www.instagram.com/attiekedekoungbe/" },
+    { "platform": "facebook", "handle": "Attièkè Dèkoungbé officiel", "url": "https://www.facebook.com/profile.php?id=61588721105797" }
+  ],
+  "menu": [
+    {
+      "id": "plats-attieke",
+      "title": "Plats d'attiéké",
+      "note": "Prix relevés sur les visuels publiés par l'établissement (Instagram, TikTok) entre septembre et novembre 2026 ; carte complète à confirmer.",
+      "items": [
+        { "id": "plat-attieke-2000", "name": "Plat d'attiéké", "description": "Formule « petit budget » annoncée en septembre 2026 (composition à confirmer).", "price": 2000 },
+        { "id": "attieke-poisson-brochette", "name": "Attièkè + poisson + brochette", "description": "Avec alloco, chou-oignons, piment rouge, sauce verte et mayonnaise (visuel de novembre 2026).", "price": 2500, "tags": ["poisson"] },
+        { "id": "plat-attieke-3000", "name": "Plat d'attiéké", "description": "Formule à 3 000 F annoncée en septembre 2026 ; c'est aussi le prix habituel du plat de poisson (composition à confirmer).", "price": 3000, "tags": ["poisson"] },
+        { "id": "attieke-poulet-complet", "name": "Attièkè + poulet, plat complet", "description": "Poulet braisé entier en plateau (vidéo TikTok d'août 2026).", "price": 6000, "tags": ["poulet"] },
+        { "id": "attieke-lapin-complet", "name": "Attièkè + lapin complet", "description": "Lapin braisé, alloco, jus, piment vert, piment rouge et mayonnaise (vidéo TikTok d'octobre 2026).", "price": 8000, "tags": ["lapin"] }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "title": "Vente flash : le plat de poisson à 2 000 F au lieu de 3 000 F",
+      "when": "Le lundi, parfois le jeudi, de 12h à 17h (prolongée certains jours jusqu'à 2h)",
+      "description": "Promotion publiée chaque semaine sur Instagram d'août à septembre 2026 ; reconduction à confirmer."
+    }
+  ],
+  "reviews": [
+    { "author": "N.", "rating": 5, "text": "Cadre agréable et convivial ; plats copieux, bien présentés, attiéké frais et grillades bien réussies, avec un personnel accueillant même aux heures d'affluence.", "source": "Google" },
+    { "author": "E.", "rating": 5, "text": "L'adresse la plus chic de Dèkoungbé pour manger de l'attiéké.", "source": "Google" },
+    { "author": "S.", "rating": 5, "text": "Bonne ambiance, très bonne cuisine et service irréprochable.", "source": "Google" },
+    { "author": "T.", "rating": 4, "text": "Un premier goût de Cotonou réussi autour d'un bon attiéké.", "source": "Google" },
+    { "author": "Z.", "rating": 5, "text": "Venu du Ghana, ce client a beaucoup apprécié son repas.", "source": "Google" },
+    { "author": "A.", "rating": 4, "text": "Un bon endroit pour déjeuner et partager entre amis.", "source": "Google" }
+  ],
+  "order": {
+    "enabled": true,
+    "note": "Sur place, à emporter ou en livraison : délai à confirmer par téléphone."
+  },
+  "sources": [
+    { "label": "Fiche Google Maps (infos, attributs, 48 avis récents, photos)", "url": "https://www.google.com/maps/place/Attieke+Dekoungbe/@6.379367,2.3305733,17z/data=!4m6!3m5!1s0x10235770c7f76a07:0x9a4a4e3e431fb92a!8m2!3d6.379367!4d2.3305733", "consultedAt": "2026-11-29" },
+    { "label": "Instagram @attiekedekoungbe (bio, 102 publications)", "url": "https://www.instagram.com/attiekedekoungbe/", "consultedAt": "2026-11-29" },
+    { "label": "TikTok @attiekedekoungbe (profil, vidéos les plus vues)", "url": "https://www.tiktok.com/@attiekedekoungbe", "consultedAt": "2026-11-29" },
+    { "label": "Vidéo TikTok « plat complet poulet 6000f »", "url": "https://www.tiktok.com/@attiekedekoungbe/video/7672038562585480469", "consultedAt": "2026-11-29" },
+    { "label": "Vidéo TikTok « attiéké + lapin complet = 8000f »", "url": "https://www.tiktok.com/@attiekedekoungbe/video/7694661068022484245", "consultedAt": "2026-11-29" },
+    { "label": "Instagram — visuel « Plat d'attiéké 2 000 F / 3 000 F »", "url": "https://www.instagram.com/attiekedekoungbe/p/DdtvGXlHVsS/", "consultedAt": "2026-11-29" },
+    { "label": "Instagram — visuel « Attièkè + Poisson + Brochette 2 500 F »", "url": "https://www.instagram.com/attiekedekoungbe/p/Dfe29wZodm-/", "consultedAt": "2026-11-29" },
+    { "label": "Instagram — visuel « Spéciale vente flash ce lundi »", "url": "https://www.instagram.com/attiekedekoungbe/p/DdRw0XkCa9w/", "consultedAt": "2026-11-29" },
+    { "label": "Facebook « Attièkè Dèkoungbé officiel » (données de la base de prospects, page non rechargée)", "url": "https://www.facebook.com/profile.php?id=61588721105797", "consultedAt": "2026-11-22" }
+  ],
+  "demo": {
+    "credit": "Maquette de démonstration réalisée par Alex Alavo — www.alexalavo.com. Photos issues des comptes publics d'Attièkè Dèkoungbé et de sa fiche Google Maps.",
+    "noindex": true
+  }
+}
