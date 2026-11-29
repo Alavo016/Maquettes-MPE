@@ -1,0 +1,70 @@
+---
+/**
+ * Squelette HTML neutre : métadonnées, référencement, garde-fou du motion.
+ * Aucune police, couleur ni mise en page ici : c'est le rôle de chaque maquette.
+ */
+import { business } from '../lib/business';
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** Chemin d'une image Open Graph dans public/ (ex. /og.jpg), 1200×630. */
+  ogImage?: string;
+  /** Couleur de la barre du navigateur mobile. */
+  themeColor?: string;
+}
+
+const {
+  title = business.tagline ? `${business.name} — ${business.tagline}` : business.name,
+  description = business.description,
+  ogImage,
+  themeColor,
+} = Astro.props;
+
+const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+const ogImageUrl = ogImage && Astro.site ? new URL(ogImage, Astro.site).href : ogImage;
+---
+<!doctype html>
+<html lang={business.lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {business.demo.noindex && <meta name="robots" content="noindex, nofollow" />}
+    {canonical && <link rel="canonical" href={canonical} />}
+    {themeColor && <meta name="theme-color" content={themeColor} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    {ogImageUrl && <meta property="og:image" content={ogImageUrl} />}
+    <meta name="twitter:card" content={ogImageUrl ? 'summary_large_image' : 'summary'} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <slot name="head" />
+
+    <!--
+      Garde-fou du motion : les éléments [data-enter] ne sont masqués que si
+      le JavaScript tourne ET que le mouvement n'est pas réduit. Si le bundle
+      ne démarre pas en 2,5 s, on réaffiche tout.
+    -->
+    <style is:inline>
+      .motion-pending [data-enter] { opacity: 0; }
+    </style>
+    <script is:inline>
+      (function () {
+        var d = document.documentElement;
+        d.classList.add('js');
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        d.classList.add('motion-pending');
+        setTimeout(function () {
+          if (!d.classList.contains('motion-started')) d.classList.remove('motion-pending');
+        }, 2500);
+      })();
+    </script>
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
